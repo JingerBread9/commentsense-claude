@@ -12,12 +12,12 @@ def usage():
 class FakeMessages:
     def create(self, **kw):
         tools = kw.get("tools") or []
-        if any(t.get("name") == "record_claims" for t in tools):
+        if "output_config" in (kw.get("extra_body") or {}):
+            assert "tool_choice" not in kw
             return NS(
-                stop_reason="tool_use",
+                stop_reason="end_turn",
                 usage=usage(),
-                content=[NS(type="tool_use", name="record_claims", input={"claims": [
-                    {"claim": "Mount Everest grows about 4 mm per year.", "span": "Everest grows 4mm"}]})],
+                content=[NS(type="text", text='{"claims": [{"claim": "Mount Everest grows about 4 mm per year.", "span": "Everest grows 4mm"}]}')],
             )
         if any(t.get("name") == "web_search" for t in tools):
             return NS(

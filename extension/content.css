@@ -1,0 +1,34 @@
+.cs2-btn {
+  margin: 6px 0 2px;
+  padding: 4px 10px;
+  border: 1px solid #c9b8a3;
+  border-radius: 14px;
+  background: #f7f1ea;
+  color: #5a4636;
+  font: 500 12px Roboto, Arial, sans-serif;
+  cursor: pointer;
+}
+.cs2-btn:hover { background: #efe5d9; }
+.cs2-btn:disabled { opacity: 0.6; cursor: wait; }
+
+.cs2-box { font: 13px/1.45 Roboto, Arial, sans-serif; color: var(--yt-spec-text-primary, #0f0f0f); }
+.cs2-box:empty { display: none; }
+.cs2-card {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-left: 3px solid #c9b8a3;
+  border-radius: 6px;
+  background: var(--yt-spec-badge-chip-background, rgba(0, 0, 0, 0.05));
+}
+.cs2-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.cs2-claim { font-weight: 500; }
+.cs2-badge { padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.cs2-SUPPORTED { background: #dcefe0; color: #1e6b34; }
+.cs2-REFUTED { background: #f8dcdc; color: #9b1c1c; }
+.cs2-NOT_ENOUGH_INFO { background: #ececec; color: #555; }
+.cs2-expl { margin-top: 6px; }
+.cs2-quote { margin-top: 8px; padding-left: 10px; border-left: 2px solid rgba(0, 0, 0, 0.15); }
+.cs2-cited { font-style: italic; }
+.cs2-link { font-size: 12px; color: #3061c2; }
+.cs2-muted, .cs2-foot { color: #777; font-size: 12px; margin: 6px 0; }
+.cs2-error { color: #9b1c1c; margin: 6px 0; }

@@ -32,6 +32,24 @@ pytest -q                                                            # offline t
 Every run is saved to `runs/*.json` with all intermediate steps (queries, sources seen,
 documents sent, citations), so the eval can re-score without calling the API again.
 
+## Chrome extension
+
+Works on **any site** (Reddit, X, news comments, blogs): select text, right-click,
+choose **Check claims**, and the side panel shows verdicts, cited quotes, and source links.
+On YouTube there is also a **Check claims** button under each comment.
+
+```bash
+python -m claimcheck.server        # local API on http://127.0.0.1:8765
+```
+
+Then open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, and pick
+the `extension/` folder.
+
+- The API key never reaches the browser: the extension only calls the local server,
+  which reads the key from `.env`.
+- No access to page content on other sites: the selected text arrives through the
+  right-click event, so the extension only needs `contextMenus`, `sidePanel`, and `storage`.
+
 ## Design notes
 
 - **Citations vs structured output.** The API rejects citations combined with structured
