@@ -1,6 +1,13 @@
 """Shared settings. Override with environment variables."""
 import os
 
+try:  # load ANTHROPIC_API_KEY etc. from a local .env file if present
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except ImportError:
+    pass
+
 MODEL = os.getenv("CLAIMCHECK_MODEL", "claude-sonnet-5-5")
 MAX_CLAIMS = int(os.getenv("CLAIMCHECK_MAX_CLAIMS", "5"))
 MAX_SEARCHES = int(os.getenv("CLAIMCHECK_MAX_SEARCHES", "3"))

@@ -22,7 +22,7 @@ system says "not enough info" instead of guessing.
 
 ```bash
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=...
+cp .env.example .env   # then put your key in .env
 python -m claimcheck "Mount Everest grows about 4 millimeters every year."
 python -m claimcheck --file examples/comments.txt
 python -m claimcheck --file examples/comments.txt --no-citations   # ablation
