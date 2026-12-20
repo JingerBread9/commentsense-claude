@@ -1,6 +1,6 @@
 """Glue: comment -> claims -> sources -> documents -> verdicts.
 
-Every intermediate result is kept in the output so the Day 3 eval can score
+Every intermediate result is kept in the output so the eval can score
 it later without re-calling the API.
 """
 import json

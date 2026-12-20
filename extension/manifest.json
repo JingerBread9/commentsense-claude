@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Comment Sense v2 (Claude)",
+  "name": "Comment Sense",
   "version": "0.2.0",
   "description": "Check factual claims in comments on any site with cited sources. Talks to a local claimcheck server.",
   "permissions": ["contextMenus", "sidePanel", "storage"],
   "host_permissions": ["http://127.0.0.1:8765/*"],
   "background": { "service_worker": "background.js" },
   "side_panel": { "default_path": "sidepanel.html" },
-  "action": { "default_title": "Comment Sense v2" },
+  "action": { "default_title": "Comment Sense" },
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],

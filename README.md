@@ -1,10 +1,10 @@
-# Comment Sense v2: claim checking with Claude citations, plus an eval of whether the citations hold up
+# Comment Sense: claim checking with Claude citations, plus an eval of whether the citations hold up
 
 Select a comment anywhere on the web (YouTube, Reddit, X, news sites). The system pulls out the
 factual claims, finds evidence, and returns **Supported / Refuted / Not enough info** for each
 claim, with the exact sentence it relied on and a link to the source.
 
-The point of v2 is the eval. A fact-checker that cites sources is only useful if the cited
+The core of this project is the eval. A fact-checker that cites sources is only useful if the cited
 sentences actually back the verdict. So I measured that, on 150 FEVER claims, with and without
 Claude's citations API.
 
@@ -13,14 +13,14 @@ citations API raised the share of verdicts backed by at least one faithful citat
 **75.8% to 93.8%** (paired on 94 claims: 17 claims improved, 0 got worse, exact McNemar
 p = 0.00002). Verdict accuracy stayed the same (73.3% vs 74.7%, within noise).
 
-## Background
+## Why
 
-This is v2 of [Comment Sense](https://github.com/JingerBread9/CommentSense), a Chrome extension
-I built to fact-check YouTube comments with the GPT API. I contacted 100+ creators and ran a
-10-creator test. The main lesson: a verdict is only as trustworthy as the evidence behind it,
-and v1 had no way to measure that. v2 rebuilds the core on Claude's web search and citations
-APIs and adds an eval for verdict accuracy, citation faithfulness, and whether the system says
-"not enough info" instead of guessing.
+Comment Sense started as a Chrome extension for fact-checking YouTube comments. I contacted
+100+ creators and ran a test with 10 of them. The main lesson: a verdict is only as
+trustworthy as the evidence behind it, and there was no way to measure that. This project
+builds the checker on Claude's web search and citations APIs and adds an eval for verdict
+accuracy, citation faithfulness, and whether the system says "not enough info" instead of
+guessing.
 
 ## How it works
 
