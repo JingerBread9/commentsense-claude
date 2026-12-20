@@ -20,7 +20,7 @@ LABELS = ("SUPPORTED", "REFUTED", "NOT_ENOUGH_INFO")
 def get_client():
     import anthropic
 
-    return anthropic.Anthropic()
+    return anthropic.Anthropic(max_retries=5)
 
 
 def add_usage(total: dict, response) -> None:

@@ -4,3 +4,5 @@ __pycache__/
 .env
 *.zip
 .venv/
+data/fever_dev.jsonl
+data/wiki_cache.jsonl
