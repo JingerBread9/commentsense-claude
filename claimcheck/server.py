@@ -7,7 +7,11 @@ http://127.0.0.1:8765 and never sees the key.
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+import os
+
 from . import config, pipeline
+
+DEADLINE_S = float(os.getenv("CLAIMCHECK_DEADLINE", "30"))
 
 app = FastAPI(title="claimcheck")
 
@@ -30,7 +34,7 @@ def health():
 @app.post("/check")
 def check(req: CheckRequest):  # sync def: FastAPI runs it in a worker thread
     try:
-        output = pipeline.run(req.comment, use_citations=req.use_citations)
+        output = pipeline.run(req.comment, use_citations=req.use_citations, deadline_s=DEADLINE_S)
     except Exception as e:  # surface API errors (bad key, rate limit) to the UI
         raise HTTPException(status_code=502, detail=f"{type(e).__name__}: {e}")
     output["saved_to"] = str(pipeline.save(output))

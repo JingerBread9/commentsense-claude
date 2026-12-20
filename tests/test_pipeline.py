@@ -81,3 +81,35 @@ def test_chunking_drops_short_lines_and_caps():
     text = "menu\n" + "\n".join(["A long paragraph about the topic at hand. " * 3] * 10)
     chunks = fetch.chunk_paragraphs(text, max_chars=400)
     assert all(len(c) >= 40 for c in chunks) and sum(map(len, chunks)) <= 400
+
+
+def test_deadline_marks_slow_claims_timeout(monkeypatch):
+    import threading
+    import time as _t
+
+    from claimcheck import pipeline as pl
+
+    monkeypatch.setattr(pl, "extract_claims", lambda client, comment, usage: [
+        {"claim": "fast", "span": "a"}, {"claim": "slow", "span": "b"}])
+    release = threading.Event()
+
+    def fake_verify(client, claim, usage, use_citations=True, cancel=None):
+        usage["input_tokens"] = 10
+        if claim == "slow":
+            release.wait(2)
+        return {"claim": claim, "verdict": "SUPPORTED", "explanation": "", "evidence": [], "parse_error": False}
+
+    monkeypatch.setattr(pl, "verify_claim", fake_verify)
+    t0 = _t.time()
+    out = pl.run("x", client=object(), deadline_s=0.3)
+    release.set()
+    assert _t.time() - t0 < 1.0
+    assert [c["verdict"] for c in out["claims"]] == ["SUPPORTED", "TIMEOUT"]
+    assert out["timed_out"] == 1 and out["claims"][1]["span"] == "b"
+
+
+def test_build_documents_keeps_rank_order():
+    srcs = [{"url": f"u{i}", "title": f"t{i}", "snippets": []} for i in range(5)]
+    text = "A paragraph that is long enough to be kept by the chunker for sure."
+    docs = fetch.build_documents(srcs, max_sources=2, fetcher=lambda u: None if u == "u0" else text)
+    assert [d["url"] for d in docs] == ["u1", "u2"]

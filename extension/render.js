@@ -6,6 +6,8 @@
     SUPPORTED: "Supported",
     REFUTED: "Refuted",
     NOT_ENOUGH_INFO: "Not enough info",
+    TIMEOUT: "Not found in time",
+    ERROR: "Error",
   };
 
   const el = (tag, cls, text) => {
@@ -23,6 +25,12 @@
     box.replaceChildren();
     if (!data.claims.length) {
       box.append(el("div", "cs2-muted", "No check-worthy factual claims in this text."));
+    }
+    if (data.timed_out) {
+      const n = data.timed_out;
+      box.append(el("div", "cs2-warn",
+        `Couldn't find evidence for ${n} of ${data.claims.length} claim${data.claims.length > 1 ? "s" : ""} ` +
+        `within ${data.deadline_s} seconds.`));
     }
     for (const c of data.claims) {
       const card = el("div", "cs2-card");
@@ -48,7 +56,7 @@
         }
         card.append(q);
       }
-      if (!c.evidence.length && c.verdict !== "NOT_ENOUGH_INFO") {
+      if (!c.evidence.length && ["SUPPORTED", "REFUTED"].includes(c.verdict)) {
         card.append(el("div", "cs2-muted", "No citation returned for this verdict."));
       }
       box.append(card);

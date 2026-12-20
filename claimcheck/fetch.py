@@ -12,7 +12,7 @@ from . import config
 UA = "Mozilla/5.0 (claimcheck research tool; +https://github.com/)"
 
 
-def fetch_text(url: str, timeout: float = 15.0) -> str | None:
+def fetch_text(url: str, timeout: float = 8.0) -> str | None:
     try:
         import trafilatura
 
@@ -37,13 +37,19 @@ def chunk_paragraphs(text: str, max_chars: int = config.MAX_DOC_CHARS, min_len: 
 
 
 def build_documents(sources, max_sources: int = config.MAX_SOURCES, fetcher=None):
-    """Return a list of {url, title, kind, chunks}. kind = 'page' or 'snippet'."""
+    """Return a list of {url, title, kind, chunks}. kind = 'page' or 'snippet'.
+
+    Candidate pages are fetched in parallel, then kept in ranked order."""
+    from concurrent.futures import ThreadPoolExecutor
+
     fetcher = fetcher or fetch_text
+    candidates = sources[: max_sources * 2]
+    with ThreadPoolExecutor(max_workers=max(1, len(candidates))) as pool:
+        texts = list(pool.map(lambda s: fetcher(s["url"]), candidates))
     docs = []
-    for s in sources:
+    for s, text in zip(candidates, texts):
         if len(docs) >= max_sources:
             break
-        text = fetcher(s["url"])
         chunks = chunk_paragraphs(text) if text else []
         kind = "page"
         if not chunks and s.get("snippets"):

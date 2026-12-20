@@ -6,22 +6,42 @@
 // so no page access permission is needed on other sites.
 const SERVER = "http://127.0.0.1:8765";
 const MAX_CHARS = 5000;
+// The server stops at 30s and returns whatever it found. This is a backstop in
+// case the server itself hangs.
+const CLIENT_TIMEOUT_MS = 45000;
+
+// Chrome stops an idle service worker after ~30s, even while a fetch is
+// pending, and the result is lost. Any extension API call resets that timer.
+function keepAlive() {
+  const t = setInterval(() => chrome.runtime.getPlatformInfo(() => {}), 20000);
+  return () => clearInterval(t);
+}
 
 async function checkText(comment) {
+  const stop = keepAlive();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), CLIENT_TIMEOUT_MS);
   try {
     const r = await fetch(`${SERVER}/check`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ comment, use_citations: true }),
+      signal: ctrl.signal,
     });
     const body = await r.json().catch(() => ({}));
     if (!r.ok) return { ok: false, error: body.detail || `Server error ${r.status}` };
     return { ok: true, data: body };
-  } catch {
+  } catch (e) {
+    if (e.name === "AbortError") {
+      return { ok: false, error: "Couldn't find evidence in time (no answer after 45 seconds)." };
+    }
     return {
       ok: false,
       error: "Local server is not running. Start it with: python -m claimcheck.server",
     };
+  } finally {
+    clearTimeout(timer);
+    stop();
   }
 }
 

@@ -26,9 +26,12 @@
 .cs2-SUPPORTED { background: #dcefe0; color: #1e6b34; }
 .cs2-REFUTED { background: #f8dcdc; color: #9b1c1c; }
 .cs2-NOT_ENOUGH_INFO { background: #ececec; color: #555; }
+.cs2-TIMEOUT { background: #fbefd5; color: #8a5a00; }
+.cs2-ERROR { background: #f8dcdc; color: #9b1c1c; }
 .cs2-expl { margin-top: 6px; }
 .cs2-quote { margin-top: 8px; padding-left: 10px; border-left: 2px solid rgba(0, 0, 0, 0.15); }
 .cs2-cited { font-style: italic; }
 .cs2-link { font-size: 12px; color: #3061c2; }
 .cs2-muted, .cs2-foot { color: #777; font-size: 12px; margin: 6px 0; }
 .cs2-error { color: #9b1c1c; margin: 6px 0; }
+.cs2-warn { color: #8a5a00; background: #fbefd5; border-radius: 6px; padding: 6px 10px; margin: 6px 0; font-size: 12px; }

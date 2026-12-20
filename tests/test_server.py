@@ -8,7 +8,7 @@ def test_check_strips_documents(monkeypatch, tmp_path):
         "comment": "x", "model": "m", "use_citations": True, "usage": {}, "seconds": 1,
         "claims": [{"claim": "c", "verdict": "SUPPORTED", "evidence": [], "documents": [{"chunks": ["big"]}]}],
     }
-    monkeypatch.setattr(pipeline, "run", lambda comment, use_citations=True: dict(fake))
+    monkeypatch.setattr(pipeline, "run", lambda comment, **kw: dict(fake))
     monkeypatch.setattr(pipeline, "save", lambda out: tmp_path / "r.json")
     r = TestClient(server.app).post("/check", json={"comment": "x"})
     assert r.status_code == 200
@@ -16,7 +16,7 @@ def test_check_strips_documents(monkeypatch, tmp_path):
 
 
 def test_api_error_becomes_502(monkeypatch):
-    def boom(comment, use_citations=True):
+    def boom(comment, **kw):
         raise RuntimeError("bad key")
 
     monkeypatch.setattr(pipeline, "run", boom)

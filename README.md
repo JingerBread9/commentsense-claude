@@ -150,6 +150,8 @@ Open `chrome://extensions`, turn on Developer mode, click **Load unpacked**, and
 `extension/`. Then select text on any page, right-click, and choose **Check claims**. The
 side panel shows verdicts, cited quotes, and links. YouTube also gets a button under each
 comment.
+Claims are checked in parallel with a 30-second limit; any claim not finished in time is
+shown as "Not found in time" instead of holding up the rest.
 
 - The API key never reaches the browser. The extension only calls the local server, which
   reads the key from `.env`.
@@ -169,4 +171,4 @@ tests/        offline tests with a fake client
 
 Settings (env vars): `CLAIMCHECK_MODEL` (default `claude-sonnet-5-5`),
 `CLAIMCHECK_JUDGE_MODEL` (`claude-opus-5-5`), `CLAIMCHECK_MAX_SEARCHES` (3),
-`CLAIMCHECK_MAX_SOURCES` (4).
+`CLAIMCHECK_MAX_SOURCES` (4), `CLAIMCHECK_DEADLINE` (30 seconds, extension only).

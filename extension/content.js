@@ -23,7 +23,7 @@
   function run(comment, btn, box) {
     if (!comment) return;
     btn.disabled = true;
-    btn.textContent = "Checking... (20-60s)";
+    btn.textContent = "Checking... (up to 30s)";
     box.replaceChildren(el("div", "cs2-muted", "Extracting claims, searching the web, reading sources..."));
     chrome.runtime.sendMessage({ type: "check", comment }, (res) => {
       btn.disabled = false;
